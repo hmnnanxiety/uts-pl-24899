@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ArrowLeft, Pencil, MapPin, Trash2 } from '@lucide/vue'
 import DeleteGearDialog from '../components/DeleteGearDialog.vue'
+import MaintenanceNotes from '../components/MaintenanceNotes.vue'
 import { useGear } from '../composables/useGear'
 import { formatDate, labelFor } from '../lib/gear'
 import ArchiveArt from '../components/ArchiveArt.vue'
@@ -116,6 +117,7 @@ const { item, loading, error, missing, load } = useGear(String(route.params.id))
         }}
       </p>
     </section>
+    <MaintenanceNotes :key="item.id" :item="item" />
     <DeleteGearDialog
       v-if="deleting"
       :item="item"
