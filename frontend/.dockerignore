@@ -15,3 +15,5 @@ test-results/
 coverage/
 
 *.log
+tests/
+playwright.config.ts

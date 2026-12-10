@@ -1,0 +1,21 @@
+name: Trivy runtime images
+on:
+  push:
+  schedule:
+    - cron: "17 2 * * 1"
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build runtime image
+        run: docker build -t framevault-${{ matrix.service }}:local ./${{ matrix.service }}
+      - name: Scan patched HIGH and CRITICAL vulnerabilities
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock:ro aquasec/trivy:0.69.3 image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 framevault-${{ matrix.service }}:local

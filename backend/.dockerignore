@@ -21,3 +21,4 @@ bootstrap/cache/*.php
 
 *.log
 .phpunit.result.cache
+phpunit.xml

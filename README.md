@@ -27,6 +27,8 @@ Simpan password di `.env` lokal dan sembunyikan saat mengambil screenshot.
 
 ### Bukti untuk laporan
 
+Untuk membuka antarmuka monitoring di laptop, jalankan `docker compose -f docker-compose.yml -f compose.monitoring.yml up -d`. Compose utama hanya membuka frontend pada loopback.
+
 1. Buka [Prometheus Targets](http://localhost:9090/targets). Tunggu sampai
    sembilan target terlihat **UP**. Tiga target dengan job `framevault-health`
    adalah scrape hasil probe. Periksa juga bahwa nilai

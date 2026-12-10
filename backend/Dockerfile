@@ -10,7 +10,7 @@ RUN install-php-extensions \
     intl \
     zip
 
-COPY --from=composer:2.8 /usr/bin/composer /usr/local/bin/composer
+COPY --from=composer:2.8.12 /usr/bin/composer /usr/local/bin/composer
 
 
 # Stage 2: Install Composer dependencies
@@ -35,7 +35,7 @@ FROM base AS runner
 
 COPY --from=vendor /app/vendor /app/vendor
 
-COPY . /app
+COPY --chown=root:root . /app
 
 RUN composer dump-autoload --optimize --no-dev --no-scripts \
     && php artisan package:discover --ansi \
@@ -50,10 +50,11 @@ RUN composer dump-autoload --optimize --no-dev --no-scripts \
 
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 
-ENV SERVER_NAME=:80 \
+ENV SERVER_NAME=:8080 \
     APP_ENV=production \
     APP_DEBUG=false
 
-EXPOSE 80
+USER www-data
+EXPOSE 8080
 
-CMD ["frankenphp", "php-server", "--listen", ":80", "--root", "/app/public"]
+CMD ["frankenphp", "php-server", "--listen", ":8080", "--root", "/app/public"]

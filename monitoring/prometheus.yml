@@ -34,11 +34,11 @@ scrape_configs:
   - job_name: framevault-health
     metrics_path: /probe
     static_configs:
-      - targets: ["http://frontend/"]
+      - targets: ["http://frontend:8080/"]
         labels:
           service: frontend
           module: http_2xx
-      - targets: ["http://backend/health"]
+      - targets: ["http://backend:8080/health"]
         labels:
           service: backend
           module: http_2xx
